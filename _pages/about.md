@@ -1,13 +1,13 @@
 ---
 permalink: /
-title: "Junteng Liu (刘俊腾)"
+title: "Junteng Liu"
 author_profile: true
 redirect_from: 
   - /about/
   - /about.html
 ---
 
-I am a first-year Ph.D. candidate at the [Hong Kong University of Science and Technology (HKUST)](https://www.ust.hk/), pursuing a Ph.D. in Computer Science at the HKUST NLP Group, advised by Prof. Junxian He. I graduated from [Shanghai Jiao Tong University (SJTU)](https://www.sjtu.edu.cn/) in June 2024 with a B.Eng. degree.
+I am a first-year Ph.D. candidate at the Hong Kong University of Science and Technology (HKUST), pursuing a Ph.D. in Computer Science at the HKUST NLP Group, advised by Prof. Junxian He. I graduated from Shanghai Jiao Tong University (SJTU) in June 2024 with a B.Eng. degree.
 
 My research focuses on natural language processing and machine learning. My research interests include:
 
