@@ -1,0 +1,19 @@
+name: Temp - Verify Pages deployment
+
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check site URL
+        run: |
+          for url in \
+            "https://karmaxteq.github.io/LJT-Homepage/" \
+            "https://karmaxteq.github.io/LJT-Homepage/publications/" \
+            "https://karmaxteq.github.io/LJT-Homepage/cv/" \
+            "https://karmaxteq.github.io/LJT-Homepage/assets/css/main.css"; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" -L "$url")
+            echo "URL: $url -> HTTP $code"
+          done
