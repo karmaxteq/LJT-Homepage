@@ -7,13 +7,25 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - name: Check site URL
+      - name: Poll site URL until live
         run: |
-          for url in \
-            "https://karmaxteq.github.io/LJT-Homepage/" \
-            "https://karmaxteq.github.io/LJT-Homepage/publications/" \
-            "https://karmaxteq.github.io/LJT-Homepage/cv/" \
-            "https://karmaxteq.github.io/LJT-Homepage/assets/css/main.css"; do
+          url="https://karmaxteq.github.io/LJT-Homepage/"
+          for i in $(seq 1 20); do
             code=$(curl -s -o /dev/null -w "%{http_code}" -L "$url")
-            echo "URL: $url -> HTTP $code"
+            echo "attempt $i: HTTP $code"
+            if [ "$code" = "200" ]; then
+              for u in \
+                "https://karmaxteq.github.io/LJT-Homepage/publications/" \
+                "https://karmaxteq.github.io/LJT-Homepage/cv/" \
+                "https://karmaxteq.github.io/LJT-Homepage/assets/css/main.css" \
+                "https://karmaxteq.github.io/LJT-Homepage/publication/2024-01-02-on-the-universal-truthfulness-hyperplane-inside-llms"; do
+                c=$(curl -s -o /dev/null -w "%{http_code}" -L "$u")
+                echo "URL: $u -> HTTP $c"
+              done
+              echo "PAGES_IS_LIVE"
+              exit 0
+            fi
+            sleep 30
           done
+          echo "PAGES_NOT_LIVE_AFTER_TIMEOUT"
+          exit 1
